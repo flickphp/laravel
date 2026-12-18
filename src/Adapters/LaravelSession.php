@@ -20,7 +20,7 @@ class LaravelSession implements SessionInterface
     /**
      * The namespace key for all Flick session data.
      */
-    protected const NAMESPACE = 'flick';
+    protected const SESSION_KEY = 'flick';
 
     /**
      * A concrete session store, or a resolver closure that returns the current
@@ -71,9 +71,9 @@ class LaravelSession implements SessionInterface
      */
     public function setValue(string $key, mixed $value): void
     {
-        $data = $this->getSession()->get(self::NAMESPACE, []);
+        $data = $this->getSession()->get(self::SESSION_KEY, []);
         $data[$key] = $value;
-        $this->getSession()->put(self::NAMESPACE, $data);
+        $this->getSession()->put(self::SESSION_KEY, $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class LaravelSession implements SessionInterface
      */
     public function getValue(string $key): mixed
     {
-        $data = $this->getSession()->get(self::NAMESPACE, []);
+        $data = $this->getSession()->get(self::SESSION_KEY, []);
 
         return $data[$key] ?? null;
     }
@@ -91,7 +91,7 @@ class LaravelSession implements SessionInterface
      */
     public function hasValue(string $key): bool
     {
-        $data = $this->getSession()->get(self::NAMESPACE, []);
+        $data = $this->getSession()->get(self::SESSION_KEY, []);
 
         // presence, not truthiness — see SessionInterface::hasValue()
         return is_array($data) && array_key_exists($key, $data);
@@ -102,9 +102,9 @@ class LaravelSession implements SessionInterface
      */
     public function deleteValue(string $key): void
     {
-        $data = $this->getSession()->get(self::NAMESPACE, []);
+        $data = $this->getSession()->get(self::SESSION_KEY, []);
         unset($data[$key]);
-        $this->getSession()->put(self::NAMESPACE, $data);
+        $this->getSession()->put(self::SESSION_KEY, $data);
     }
 
     /**
@@ -112,7 +112,7 @@ class LaravelSession implements SessionInterface
      */
     public function destroy(): void
     {
-        $this->getSession()->forget(self::NAMESPACE);
+        $this->getSession()->forget(self::SESSION_KEY);
     }
 
     /**
@@ -120,7 +120,7 @@ class LaravelSession implements SessionInterface
      */
     public function getAll(): array
     {
-        return $this->getSession()->get(self::NAMESPACE, []);
+        return $this->getSession()->get(self::SESSION_KEY, []);
     }
 
     /**
